@@ -1,31 +1,42 @@
 #include <Arduino.h>
-#include <Wire.h>
 #include <QwiicLedStick.h>
-#define BLINK_DELAY_MS 500
 
-static LED leds;
+static LED leds = LED();
 
-void setup()
+void setup(void)
 {
+    // put your setup code here, to run once:
+    bool success = true;
+
     Serial.begin(115200);
     Wire.begin();
-    if (!leds.begin())
+
+    Serial.print("Initializing LEDs...");
+    success = success && leds.begin();
+    leds.LEDOff();
+    leds.setLEDBrightness(1);
+    Serial.println(" done");
+
+    if (!success)
     {
-        Serial.println("LED initialisation failed");
-        while (true)
+        Serial.println("Initialization failed at some point. Halting...");
+        while (1)
         {
-            delay(1000);
         }
     }
-    leds.setLEDBrightness(1);
-    leds.LEDOff();
-    Serial.println("Blinky ready");
+    else
+    {
+        Serial.println("Starting");
+    }
 }
 
-void loop()
+void loop(void)
 {
+    // put your main code here, to run repeatedly:
     leds.setLEDColor(255, 0, 0);
-    delay(BLINK_DELAY_MS);
-    leds.LEDOff();
-    delay(BLINK_DELAY_MS);
+    delay(500);
+    leds.setLEDColor(0, 255, 0);
+    delay(500);
+    leds.setLEDColor(0, 0, 255);
+    delay(500);
 }
