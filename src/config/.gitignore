@@ -1,0 +1,6 @@
+*/*
+*.html
+
+!README
+!default/*
+!*/.gitignore
