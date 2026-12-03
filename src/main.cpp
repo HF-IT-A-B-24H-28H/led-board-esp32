@@ -33,10 +33,36 @@ void setup(void)
 void loop(void)
 {
     // put your main code here, to run repeatedly:
-    leds.setLEDColor(255, 0, 0);
-    delay(500);
-    leds.setLEDColor(0, 255, 0);
-    delay(500);
     leds.setLEDColor(0, 0, 255);
-    delay(500);
+    delay(250);
+    leds.setLEDColor(0, 255, 0);
+    delay(250);
+    leds.setLEDColor(255, 0, 0);
+    delay(250);
+    leds.setLEDColor(255, 255, 0);
+    delay(250);
 }
+
+// void loop(void)
+// {
+//     uint8_t r = 255;
+//     uint8_t g = 0;
+//     uint8_t b = 0;
+//     leds.setLEDColor(r, g, b);
+//     Serial.printf("R=%d G=%d B=%d\n", r, g, b);
+//     delay(500);
+
+//     r = 0;
+//     g = 255;
+//     b = 0;
+//     leds.setLEDColor(r, g, b);
+//     Serial.printf("R=%d G=%d B=%d\n", r, g, b);
+//     delay(500);
+
+//     r = 0;
+//     g = 0;
+//     b = 255;
+//     leds.setLEDColor(r, g, b);
+//     Serial.printf("R=%d G=%d B=%d\n", r, g, b);
+//     delay(500);
+// }
