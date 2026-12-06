@@ -1,9 +1,11 @@
-#ifndef FILL_H
-#define FILL_H
+#pragma once
 
 #include <Animation.h>
 #include <LedFrame.h>
 
-void renderFill(Frame *frame, uint32_t animationFrame);
+namespace led
+{
 
-#endif /* FILL_H */
+void renderFill(Frame &frame, uint32_t animationFrame);
+
+} // namespace led

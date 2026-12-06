@@ -1,31 +1,37 @@
-#ifndef LIB_LED_COLOR_LED_COLOR_H
-#define LIB_LED_COLOR_LED_COLOR_H
+#pragma once
 
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include <cstdint>
+#include <string>
 
-typedef struct LedColor_s
+namespace led
+{
+
+struct Color
 {
     uint8_t r;
     uint8_t g;
     uint8_t b;
-} LedColor;
 
-#define LED_OFF ((LedColor){0, 0, 0})
-#define LED_RED ((LedColor){255, 0, 0})
-#define LED_ORANGE ((LedColor){255, 165, 0})
-#define LED_YELLOW ((LedColor){255, 255, 0})
-#define LED_GREENYELLOW ((LedColor){173, 255, 47})
-#define LED_GREEN ((LedColor){0, 128, 0})
-#define LED_AQUAMARINE ((LedColor){127, 255, 212})
-#define LED_AQUA ((LedColor){0, 255, 255})
-#define LED_DODGERBLUE ((LedColor){30, 144, 255})
-#define LED_BLUE ((LedColor){0, 0, 255})
-#define LED_PURPLE ((LedColor){128, 0, 128})
+    std::string toString() const;
+};
 
-bool colorsEqual(LedColor a, LedColor b);
-const char *colorToString(LedColor color);
-void stringToColor(LedColor *dst, const char *str, size_t len);
+Color stringToColor(const std::string &text);
 
-#endif /* LIB_LED_COLOR_LED_COLOR_H */
+constexpr Color off{0, 0, 0};
+constexpr Color red{255, 0, 0};
+constexpr Color orange{255, 165, 0};
+constexpr Color yellow{255, 255, 0};
+constexpr Color greenYellow{173, 255, 47};
+constexpr Color green{0, 128, 0};
+constexpr Color aquaMarine{127, 255, 212};
+constexpr Color aqua{0, 255, 255};
+constexpr Color dodgerBlue{30, 144, 255};
+constexpr Color blue{0, 0, 255};
+constexpr Color purple{128, 0, 128};
+
+constexpr bool operator==(Color lhs, Color rhs)
+{
+    return lhs.r == rhs.r && lhs.g == rhs.g && lhs.b == rhs.b;
+}
+
+} // namespace led

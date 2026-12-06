@@ -2,57 +2,79 @@
 #include <Arduino.h>
 #include <stddef.h>
 
-static void printFrameInfo(const Frame *const frame);
-
-void clearFrame(Frame *const frame, const uint16_t duration_ms)
+namespace led
 {
-    fillFrame(frame, LED_OFF, duration_ms);
+
+void Frame::clear(const uint16_t duration_ms)
+{
+    fill(off, duration_ms);
 }
 
-void fillFrame(Frame *const frame, const LedColor color, const uint16_t duration_ms)
+void Frame::fill(const Color color, const uint16_t duration_ms)
 {
-    for (size_t i = 0; i < LED_COUNT; ++i)
+    for (Color &pixel : pixels_)
     {
-        frame->pixels[i] = color;
+        pixel = color;
     }
 
-    frame->duration_ms = duration_ms;
+    duration_ms_ = duration_ms;
 }
 
-void showFrame(const Frame *frame, LED *const leds)
+void Frame::show(LED &leds) const
 {
-    uint8_t red[LED_COUNT];
-    uint8_t green[LED_COUNT];
-    uint8_t blue[LED_COUNT];
+    std::array<uint8_t, LED_COUNT> red;
+    std::array<uint8_t, LED_COUNT> green;
+    std::array<uint8_t, LED_COUNT> blue;
 
     for (unsigned int i = 0; i < LED_COUNT; i++)
     {
-        red[i] = (unsigned int)frame->pixels[i].r;
-        green[i] = (unsigned int)frame->pixels[i].g;
-        blue[i] = (unsigned int)frame->pixels[i].b;
+        red[i] = pixels_[i].r;
+        green[i] = pixels_[i].g;
+        blue[i] = pixels_[i].b;
     }
 
-    leds->setLEDColor(red, green, blue, LED_COUNT);
-    printFrameInfo(frame);
+    leds.setLEDColor(red.data(), green.data(), blue.data(), LED_COUNT);
+    printInfo();
 }
 
-static void printFrameInfo(const Frame *const frame)
+void Frame::setPixel(uint8_t index, Color color)
+{
+    if (index >= pixels_.size())
+    {
+        return;
+    }
+
+    pixels_[index] = color;
+}
+
+void Frame::setDuration(uint16_t duration_ms)
+{
+    duration_ms_ = duration_ms;
+}
+
+uint16_t Frame::getDuration() const
+{
+    return duration_ms_;
+}
+
+void Frame::printInfo() const
 {
     Serial.print("[");
 
-    for (size_t i = 0; i < LED_COUNT; i++)
+    for (size_t i = 0; i < pixels_.size(); i++)
     {
-        const char *name = colorToString(frame->pixels[i]);
+        std::string name = pixels_[i].toString();
 
-        Serial.print(name);
-
-        if (i < LED_COUNT - 1)
+        Serial.print(name.c_str());
+        if (i < pixels_.size() - 1)
         {
             Serial.print(", ");
         }
     }
 
     Serial.print("] ");
-    Serial.print(frame->duration_ms);
+    Serial.print(duration_ms_);
     Serial.println(" ms");
 }
+
+} // namespace led

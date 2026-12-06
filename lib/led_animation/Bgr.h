@@ -1,9 +1,11 @@
-#ifndef LIB_LED_ANIMATION_BGR_H
-#define LIB_LED_ANIMATION_BGR_H
+#pragma once
 
 #include <LedFrame.h>
 #include <stdint.h>
 
-void renderBgr(Frame *frame, uint32_t animationFrame);
+namespace led
+{
 
-#endif /* LIB_LED_ANIMATION_BGR_H */
+void renderBgr(Frame &frame, uint32_t animationFrame);
+
+}

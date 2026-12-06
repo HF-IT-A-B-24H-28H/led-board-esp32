@@ -1,19 +1,34 @@
-#ifndef LIB_LED_FRAME_LED_FRAME_H
-#define LIB_LED_FRAME_LED_FRAME_H
+#pragma once
 
 #include "../../include/config/board.h"
 #include "LedColor.h"
 #include <QwiicLedStick.h>
-#include <stdint.h>
+#include <array>
+#include <cstdint>
 
-typedef struct sFrame
+namespace led
 {
-    LedColor pixels[LED_COUNT];
-    uint16_t duration_ms;
-} Frame;
 
-void clearFrame(Frame *const frame, uint16_t duration_ms);
-void fillFrame(Frame *const frame, LedColor color, uint16_t duration_ms);
-void showFrame(const Frame *frame, LED *const leds);
+class Frame
+{
+  public:
+    Frame() = default;
+    Frame(std::array<Color, LED_COUNT> pixels, uint16_t duration_ms) : pixels_(pixels), duration_ms_(duration_ms)
+    {
+    }
 
-#endif /* LIB_LED_FRAME_LED_FRAME_H */
+    void clear(const uint16_t duration_ms);
+    void fill(Color color, const uint16_t duration_ms);
+    void show(LED &leds) const;
+    void setPixel(uint8_t index, Color color);
+    void setDuration(uint16_t duration_ms);
+    uint16_t getDuration() const;
+
+  private:
+    void printInfo() const;
+
+    std::array<Color, LED_COUNT> pixels_;
+    uint16_t duration_ms_;
+};
+
+} // namespace led

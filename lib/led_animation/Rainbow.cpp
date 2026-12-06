@@ -1,22 +1,26 @@
 #include <Rainbow.h>
-#include <array.h>
 
-void renderStaticRainbow(Frame *frame, uint32_t animationFrame)
+namespace led
 {
-    for (unsigned int i = 0; i < ARRAY_LENGTH(ledRainbow); i++)
+
+void renderStaticRainbow(Frame &frame, uint32_t animationFrame)
+{
+    for (unsigned int i = 0; i < ledRainbow.size(); i++)
     {
-        frame->pixels[i] = ledRainbow[i];
+        frame.setPixel(i, ledRainbow[i]);
     }
 
-    frame->duration_ms = 500;
+    frame.setDuration(500);
 }
 
-void renderRunningRainbow(Frame *frame, uint32_t animationFrame)
+void renderRunningRainbow(Frame &frame, uint32_t animationFrame)
 {
     for (unsigned int i = 0; i < LED_COUNT; i++)
     {
-        frame->pixels[i] = ledRainbow[(i + animationFrame) % ARRAY_LENGTH(ledRainbow)];
+        frame.setPixel(i, ledRainbow[(i + animationFrame) % ledRainbow.size()]);
     }
 
-    frame->duration_ms = 150;
+    frame.setDuration(150);
+}
+
 }

@@ -1,16 +1,20 @@
 #include <Bgr.h>
 #include <LedColor.h>
-#include <array.h>
+#include <array>
 
-static const LedColor sequence[] = {
-    LED_BLUE,
-    LED_GREEN,
-    LED_RED,
+namespace led
+{
+
+static const std::array<Color, 3> sequence = {
+    blue,
+    green,
+    red,
 };
 
-void renderBgr(Frame *frame, uint32_t animationFrame)
+void renderBgr(Frame &frame, uint32_t animationFrame)
 {
-    LedColor color = sequence[animationFrame % ARRAY_LENGTH(sequence)];
+    Color color = sequence[animationFrame % sequence.size()];
+    frame.fill(color, 500);
+}
 
-    fillFrame(frame, color, 2000);
 }

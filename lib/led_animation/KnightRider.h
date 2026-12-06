@@ -1,9 +1,11 @@
-#ifndef LIB_LED_ANIMATION_KNIGHT_RIDER_H
-#define LIB_LED_ANIMATION_KNIGHT_RIDER_H
+#pragma once
 
 #include <LedFrame.h>
 #include <stdint.h>
 
-void renderKnightRider(Frame *frame, uint32_t animationFrame);
+namespace led
+{
 
-#endif /* LIB_LED_ANIMATION_KNIGHT_RIDER_H */
+void renderKnightRider(Frame &frame, uint32_t animationFrame);
+
+}

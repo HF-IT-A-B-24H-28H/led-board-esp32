@@ -1,67 +1,90 @@
 #include "LedColor.h"
-#include <string.h>
+#include <cctype>
 
-bool colorsEqual(LedColor a, LedColor b)
+namespace led
 {
-    return (a.r == b.r) && (a.g == b.g) && (a.b == b.b);
-}
 
-const char *colorToString(LedColor color)
+std::string Color::toString() const
 {
-    if (colorsEqual(color, LED_OFF))
+    if (*this == off)
         return "Off";
-    if (colorsEqual(color, LED_RED))
+    if (*this == red)
         return "Red";
-    if (colorsEqual(color, LED_ORANGE))
+    if (*this == orange)
         return "Orange";
-    if (colorsEqual(color, LED_YELLOW))
+    if (*this == yellow)
         return "Yellow";
-    if (colorsEqual(color, LED_GREENYELLOW))
+    if (*this == greenYellow)
         return "GreenYellow";
-    if (colorsEqual(color, LED_GREEN))
+    if (*this == green)
         return "Green";
-    if (colorsEqual(color, LED_AQUAMARINE))
+    if (*this == aquaMarine)
         return "Aquamarine";
-    if (colorsEqual(color, LED_AQUA))
+    if (*this == aqua)
         return "Aqua";
-    if (colorsEqual(color, LED_DODGERBLUE))
+    if (*this == dodgerBlue)
         return "DodgerBlue";
-    if (colorsEqual(color, LED_BLUE))
+    if (*this == blue)
         return "Blue";
-    if (colorsEqual(color, LED_PURPLE))
+    if (*this == purple)
         return "Purple";
 
     return "Custom";
 }
 
-void stringToColor(LedColor *dst, const char *str, size_t len)
+Color stringToColor(const std::string &text)
 {
-    dst->r = 0;
-    dst->g = 0;
-    dst->b = 0;
+    std::string normalized = text;
+    for (char &c : normalized)
+    {
+        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    }
 
-    if (str[0] == '#')
+    if (normalized.size() == 7 && normalized[0] == '#')
     {
-        /* Create a local copy to ensure NUL-termination */
-        char color_str[7];
-        strncpy(color_str, &str[1], sizeof(color_str));
-        color_str[6] = '\0';
+        uint32_t rgb = 0;
+        for (std::size_t i = 1; i < normalized.size(); ++i)
+        {
+            const char c = normalized[i];
+            uint32_t digit;
+            if (c >= '0' && c <= '9')
+                digit = c - '0';
+            else if (c >= 'a' && c <= 'f')
+                digit = c - 'a' + 10;
+            else
+                return off;
 
-        unsigned long rgb = strtoul(color_str, 0, 16);
-        dst->r = (rgb >> 16) & 0xFF;
-        dst->g = (rgb >> 8) & 0xFF;
-        dst->b = rgb & 0xFF;
+            rgb = (rgb << 4) | digit;
+        }
+
+        return {static_cast<uint8_t>(rgb >> 16), static_cast<uint8_t>(rgb >> 8),
+                static_cast<uint8_t>(rgb)};
     }
-    else if ((len == 3) && (strncmp(str, "red", len) == 0))
-    {
-        dst->r = 255;
-    }
-    else if ((len == 5) && (strncmp(str, "green", len) == 0))
-    {
-        dst->g = 255;
-    }
-    else if ((len == 4) && (strncmp(str, "blue", len) == 0))
-    {
-        dst->b = 255;
-    }
+
+    if (normalized == "off")
+        return off;
+    if (normalized == "red")
+        return red;
+    if (normalized == "orange")
+        return orange;
+    if (normalized == "yellow")
+        return yellow;
+    if (normalized == "greenyellow")
+        return greenYellow;
+    if (normalized == "green")
+        return green;
+    if (normalized == "aquamarine")
+        return aquaMarine;
+    if (normalized == "aqua")
+        return aqua;
+    if (normalized == "dodgerblue")
+        return dodgerBlue;
+    if (normalized == "blue")
+        return blue;
+    if (normalized == "purple")
+        return purple;
+
+    return off;
 }
+
+} // namespace led
